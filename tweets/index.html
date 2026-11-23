@@ -24,43 +24,62 @@
     .global-search button:hover { background: #cc2b2b; }
     footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e0e0e0; font-size: 12px; color: #999; text-align: center; }
 
-    .subtitle { font-size: 13px; color: #999; margin-bottom: 0; }
-    .year-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; margin-bottom: 40px; }
-    .year-card { display: flex; flex-direction: column; gap: 4px;
-      border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px;
-      text-decoration: none; color: #0d0d0d; transition: border-color 0.15s; }
-    .year-card:hover { border-color: #cc2b2b; }
-    .year-num { font-size: 20px; font-weight: 700; }
-    .year-cnt { font-size: 12px; color: #999; }
+    /* 年一覧：トップと同じ目次型（年 …… 件数） */
+    body { color: #1a1a1a; font-feature-settings: "palt" 1; padding: 64px 20px 48px; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #cc2b2b; outline-offset: 3px; }
+    .back { display: inline-flex; align-items: center; min-height: 40px; font-size: 12px; margin-bottom: 28px; }
+    h1 { font-size: 24px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.4; }
+    .subtitle { font-size: 13px; color: #777; margin-top: 4px; }
+    .global-search { gap: 0; max-width: 400px; margin: 24px 0 0; border-bottom: 1px solid #d6d6d6; }
+    .global-search:focus-within { border-bottom-color: #cc2b2b; }
+    .global-search input { border: 0; border-radius: 0; padding: 8px 2px; font-size: 13px; background: transparent; }
+    .global-search input::placeholder { color: #c8c8c8; font-size: 12px; letter-spacing: 0.04em; }
+    .global-search button { background: transparent; color: #666; border-radius: 0; padding: 0 2px 0 10px; font-size: 12px; min-height: 40px; }
+    .global-search button:hover { background: transparent; color: #cc2b2b; }
+    .years { list-style: none; margin-top: 44px; border-top: 1px solid #1a1a1a; padding-top: 6px; }
+    .years a { display: flex; align-items: baseline; padding: 9px 0; text-decoration: none; color: #1a1a1a; }
+    .years .t { font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .years .dots { flex: 1; min-width: 20px; margin: 0 10px; border-bottom: 1px dotted #c4c4c4; transform: translateY(-4px); }
+    .years .r { flex: none; font-size: 12px; color: #888; font-variant-numeric: tabular-nums; }
+    .years a:hover .t { color: #cc2b2b; }
+    footer { margin-top: 72px; padding-top: 0; border-top: 0; }
+    footer a:hover { color: #cc2b2b !important; }
+    @media (max-width: 600px) {
+      body { padding: 40px 18px 36px; }
+      .back { min-height: 44px; }
+      .global-search input { font-size: 16px; }
+      .global-search button { min-height: 44px; }
+      .years a { padding: 12px 0; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
-  <a class="back" href="/">&#8592; プロフィールに戻る</a>
+  <a class="back" href="/">&#8592; 丸山隆一</a>
   <h1>Twitter / X アーカイブ</h1>
   <p class="subtitle">9901 ツイート（RT除く）｜最新データ: 2026年04月まで</p>
   <form class="global-search" id="gs">
-    <input type="search" id="gq" placeholder="全文検索（blog・note・Twitter横断）&#8230;" autocomplete="off">
+    <input type="search" id="gq" placeholder="blog・note・X を全文検索" autocomplete="off">
     <button type="submit">検索</button>
   </form>
-  <div class="year-grid">
-<a class="year-card" href="/tweets/2026/"> <span class="year-num">2026</span><span class="year-cnt">346 ツイート</span></a>
-<a class="year-card" href="/tweets/2025/"> <span class="year-num">2025</span><span class="year-cnt">1251 ツイート</span></a>
-<a class="year-card" href="/tweets/2024/"> <span class="year-num">2024</span><span class="year-cnt">1631 ツイート</span></a>
-<a class="year-card" href="/tweets/2023/"> <span class="year-num">2023</span><span class="year-cnt">1048 ツイート</span></a>
-<a class="year-card" href="/tweets/2022/"> <span class="year-num">2022</span><span class="year-cnt">620 ツイート</span></a>
-<a class="year-card" href="/tweets/2021/"> <span class="year-num">2021</span><span class="year-cnt">775 ツイート</span></a>
-<a class="year-card" href="/tweets/2020/"> <span class="year-num">2020</span><span class="year-cnt">1356 ツイート</span></a>
-<a class="year-card" href="/tweets/2019/"> <span class="year-num">2019</span><span class="year-cnt">935 ツイート</span></a>
-<a class="year-card" href="/tweets/2018/"> <span class="year-num">2018</span><span class="year-cnt">394 ツイート</span></a>
-<a class="year-card" href="/tweets/2017/"> <span class="year-num">2017</span><span class="year-cnt">325 ツイート</span></a>
-<a class="year-card" href="/tweets/2016/"> <span class="year-num">2016</span><span class="year-cnt">371 ツイート</span></a>
-<a class="year-card" href="/tweets/2015/"> <span class="year-num">2015</span><span class="year-cnt">261 ツイート</span></a>
-<a class="year-card" href="/tweets/2014/"> <span class="year-num">2014</span><span class="year-cnt">301 ツイート</span></a>
-<a class="year-card" href="/tweets/2013/"> <span class="year-num">2013</span><span class="year-cnt">178 ツイート</span></a>
-<a class="year-card" href="/tweets/2012/"> <span class="year-num">2012</span><span class="year-cnt">99 ツイート</span></a>
-<a class="year-card" href="/tweets/2011/"> <span class="year-num">2011</span><span class="year-cnt">10 ツイート</span></a>
-  </div>
+  <ul class="years" aria-label="年別">
+<li><a href="/tweets/2026/"><span class="t">2026</span><span class="dots"></span><span class="r">346 ツイート</span></a></li>
+<li><a href="/tweets/2025/"><span class="t">2025</span><span class="dots"></span><span class="r">1251 ツイート</span></a></li>
+<li><a href="/tweets/2024/"><span class="t">2024</span><span class="dots"></span><span class="r">1631 ツイート</span></a></li>
+<li><a href="/tweets/2023/"><span class="t">2023</span><span class="dots"></span><span class="r">1048 ツイート</span></a></li>
+<li><a href="/tweets/2022/"><span class="t">2022</span><span class="dots"></span><span class="r">620 ツイート</span></a></li>
+<li><a href="/tweets/2021/"><span class="t">2021</span><span class="dots"></span><span class="r">775 ツイート</span></a></li>
+<li><a href="/tweets/2020/"><span class="t">2020</span><span class="dots"></span><span class="r">1356 ツイート</span></a></li>
+<li><a href="/tweets/2019/"><span class="t">2019</span><span class="dots"></span><span class="r">935 ツイート</span></a></li>
+<li><a href="/tweets/2018/"><span class="t">2018</span><span class="dots"></span><span class="r">394 ツイート</span></a></li>
+<li><a href="/tweets/2017/"><span class="t">2017</span><span class="dots"></span><span class="r">325 ツイート</span></a></li>
+<li><a href="/tweets/2016/"><span class="t">2016</span><span class="dots"></span><span class="r">371 ツイート</span></a></li>
+<li><a href="/tweets/2015/"><span class="t">2015</span><span class="dots"></span><span class="r">261 ツイート</span></a></li>
+<li><a href="/tweets/2014/"><span class="t">2014</span><span class="dots"></span><span class="r">301 ツイート</span></a></li>
+<li><a href="/tweets/2013/"><span class="t">2013</span><span class="dots"></span><span class="r">178 ツイート</span></a></li>
+<li><a href="/tweets/2012/"><span class="t">2012</span><span class="dots"></span><span class="r">99 ツイート</span></a></li>
+<li><a href="/tweets/2011/"><span class="t">2011</span><span class="dots"></span><span class="r">10 ツイート</span></a></li>
+  </ul>
   <footer>&#169; Ryuichi Maruyama &#183; <a href="/search/" style="color:#999;text-decoration:none;">検索</a></footer>
 </div>
 
