@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トップページ試作プレビュー</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Noto Sans JP", "Yu Gothic", sans-serif; background: #d9d7d2; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #161616; color: #fff; font-size: 12px; flex-wrap: wrap; }
+  .bar strong { margin-right: auto; font-weight: 700; }
+  .bar button { font: inherit; background: transparent; color: #bbb; border: 1px solid #444; padding: 6px 12px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { color: #fff; border-color: #fff; }
+  .bar a { color: #bbb; }
+  .stage { flex: 1; overflow: auto; display: flex; justify-content: center; padding: 16px 0; }
+  .frame { transform-origin: top center; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  iframe { border: 0; display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <strong>日本語トップ 試作</strong>
+    <button data-w="1280" aria-pressed="true">デスクトップ 1280</button>
+    <button data-w="820">タブレット 820</button>
+    <button data-w="390">スマホ 390</button>
+    <a href="top-ja.html" target="_blank">単独で開く</a>
+  </div>
+  <div class="stage" id="stage"><div class="frame" id="frame"><iframe src="top-ja.html" title="試作ページ"></iframe></div></div>
+<script>
+  const stage = document.getElementById('stage'), frame = document.getElementById('frame');
+  let w = 1280;
+  function fit() {
+    const avail = stage.clientWidth - 24;
+    const s = Math.min(1, avail / w);
+    const h = w === 390 ? 844 : Math.max(900, (stage.clientHeight - 32) / s);
+    frame.style.width = w + 'px';
+    frame.style.height = h + 'px';
+    frame.style.transform = 'scale(' + s + ')';
+    frame.style.marginBottom = (h * s - h) + 'px';
+  }
+  document.querySelectorAll('.bar button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.bar button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true'); w = +b.dataset.w; fit();
+  }));
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

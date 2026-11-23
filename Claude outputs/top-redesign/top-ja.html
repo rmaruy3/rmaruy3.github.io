@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>丸山隆一（Ryuichi Maruyama）</title>
+  <!-- 試作プレビュー用：リンクを公開中のサイトへ解決させる。本番の index.html では削除する -->
+  <base href="https://rmaruy3.github.io/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="alternate" hreflang="en" href="https://rmaruy3.github.io/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbfaf8;
+      --ink: #161616;
+      --ink-2: #4b4b4b;
+      --ink-3: #8b8b8b;
+      --rule: #e4e1da;
+      --accent: #2b55a0;       /* スライドの見出しラベルの青 */
+      --wash: #eef1f6;         /* 淡い青灰：ブログ欄だけに使う */
+      --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "palt" 1;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .skip {
+      position: absolute; left: 16px; top: -48px;
+      background: var(--ink); color: #fff; padding: 8px 14px; font-size: 13px;
+      z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---------- 全体レイアウト ---------- */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 40px 40px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      column-gap: 88px;
+    }
+
+    /* ---------- 左欄：誰のサイトか ---------- */
+    .side { position: sticky; top: 56px; align-self: start; }
+    .who { display: flex; flex-direction: column; gap: 18px; }
+    .who img {
+      width: 76px; height: 76px; border-radius: 50%;
+      object-fit: cover; filter: grayscale(15%);
+    }
+    .who h1 {
+      font-size: 34px; font-weight: 900; line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .who h1 .roman {
+      display: block; margin-top: 8px;
+      font-size: 13px; font-weight: 500; color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+    .role { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+    .role .tagline { display: block; color: var(--accent); font-weight: 500; }
+
+    .sns { list-style: none; margin-top: 26px; }
+    .sns a {
+      display: flex; align-items: baseline; gap: 10px;
+      padding: 6px 0; font-size: 14px; font-weight: 700;
+    }
+    .sns a .d { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .sns a:hover { color: var(--accent); }
+
+    .tools { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+    .search { display: flex; align-items: stretch; border-bottom: 1.5px solid var(--ink); }
+    .search input {
+      flex: 1; min-width: 0;
+      font: inherit; font-size: 14px;
+      border: 0; background: transparent; padding: 10px 2px;
+      color: var(--ink);
+    }
+    .search input::placeholder { color: var(--ink-3); }
+    .search input:focus { outline: none; }
+    .search:focus-within { border-bottom-color: var(--accent); }
+    .search button {
+      font: inherit; font-size: 13px; font-weight: 700;
+      border: 0; background: transparent; color: var(--ink);
+      padding: 0 4px 0 12px; cursor: pointer; min-height: 44px;
+    }
+    .search button:hover { color: var(--accent); }
+    .util { display: flex; gap: 22px; font-size: 13px; font-weight: 700; }
+    .util a { padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; }
+    .util a:hover { color: var(--accent); }
+
+    .toc { list-style: none; margin-top: 44px; font-size: 13px; color: var(--ink-3); }
+    .toc a { display: block; padding: 4px 0; }
+    .toc a:hover { color: var(--ink); }
+
+    /* ---------- 右欄：読めるもの ---------- */
+    main { min-width: 0; }
+    section + section { margin-top: 96px; }
+    h2.kicker {
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.08em; margin-bottom: 28px;
+    }
+    h3.sub {
+      font-size: 12px; font-weight: 700; color: var(--ink-3);
+      letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .ext::after {
+      content: "↗"; font-size: 0.8em; font-weight: 400;
+      color: var(--ink-3); margin-left: 0.3em;
+    }
+    .more {
+      display: inline-flex; align-items: center; min-height: 44px;
+      font-size: 13px; font-weight: 700;
+    }
+    .more:hover { color: var(--accent); }
+
+    /* 重ね描き日記：この欄だけ淡い面と大きな題字 */
+    .blog { background: var(--wash); padding: 40px 44px 30px; }
+    .blog-head a { display: inline-block; }
+    .blog-head .name {
+      display: block; font-size: 40px; font-weight: 900;
+      line-height: 1.2; letter-spacing: 0.04em;
+    }
+    .blog-head a:hover .name { color: var(--accent); }
+    .blog-head .desc { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+    .recent { list-style: none; margin-top: 30px; }
+    .recent li + li { margin-top: 2px; }
+    .recent a {
+      display: grid; grid-template-columns: 84px 1fr; gap: 16px;
+      padding: 7px 0; font-size: 14.5px; line-height: 1.6;
+    }
+    .recent time {
+      font-size: 12px; color: var(--ink-3);
+      font-variant-numeric: tabular-nums; padding-top: 2px;
+    }
+    .recent a:hover .t { color: var(--accent); }
+    .blog .more { margin-top: 14px; }
+
+    .book { margin-top: 56px; display: grid; grid-template-columns: 84px 1fr; gap: 16px; }
+    .book .k { font-size: 12px; font-weight: 700; color: var(--ink-3); padding-top: 6px; letter-spacing: 0.06em; }
+    .book a .t { display: block; font-size: 21px; font-weight: 900; line-height: 1.45; }
+    .book a:hover .t { color: var(--accent); }
+    .book .by { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+
+    .elsewhere { margin-top: 44px; display: grid; grid-template-columns: 84px 1fr; gap: 16px; }
+    .elsewhere .k { font-size: 12px; font-weight: 700; color: var(--ink-3); padding-top: 4px; letter-spacing: 0.06em; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .entry { display: block; padding: 2px 0; }
+    .entry .t { display: block; font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .entry .d { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+    .entry:hover .t { color: var(--accent); }
+
+    /* 活動 */
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 52px; }
+    .reports { list-style: none; }
+    .reports a {
+      display: grid; grid-template-columns: 84px 1fr; gap: 16px;
+      padding: 9px 0;
+    }
+    .reports time {
+      font-size: 12px; color: var(--ink-3); padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .reports .t { display: block; font-size: 15px; font-weight: 700; line-height: 1.55; }
+    .reports .d { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+    .reports a:hover .t { color: var(--accent); }
+    .reports + .more { margin-left: 100px; }
+
+    /* これまで */
+    .past { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .past ul { list-style: none; }
+    .past li + li { margin-top: 12px; }
+    .past .entry .t { font-size: 15px; }
+
+    footer {
+      grid-column: 1 / -1;
+      margin-top: 120px; padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-3);
+    }
+    footer nav { display: flex; gap: 20px; }
+    footer a:hover { color: var(--ink); }
+
+    /* ---------- タブレット ---------- */
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 240px 1fr; column-gap: 56px; padding: 48px 28px 32px; }
+      .blog { padding: 32px 30px 24px; }
+      .blog-head .name { font-size: 34px; }
+    }
+
+    /* ---------- スマホ ---------- */
+    @media (max-width: 760px) {
+      body { font-size: 15px; }
+      .page { display: block; padding: 32px 20px 28px; }
+      .side { position: static; }
+      .who { flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .who img { width: 60px; height: 60px; }
+      .who h1 { font-size: 28px; }
+      .role { flex-basis: 100%; }
+      .sns { margin-top: 18px; display: flex; flex-wrap: wrap; column-gap: 22px; }
+      .sns a { min-height: 44px; align-items: center; }
+      .sns a .d { display: none; }
+      .sns li:first-child a .d { display: inline; }
+      .tools { margin-top: 18px; gap: 4px; }
+      .search input { font-size: 16px; } /* iOSのズーム防止 */
+      .util a { min-height: 44px; }
+      .toc { display: none; }
+
+      main { margin-top: 56px; }
+      section + section { margin-top: 72px; }
+      h2.kicker { margin-bottom: 20px; }
+      .blog { margin: 0 -20px; padding: 30px 20px 18px; }
+      .blog-head .name { font-size: 32px; }
+      .recent a { grid-template-columns: 1fr; gap: 0; padding: 10px 0; }
+      .book, .elsewhere { grid-template-columns: 1fr; gap: 8px; }
+      .book .k, .elsewhere .k { padding-top: 0; }
+      .pair, .projects, .past { grid-template-columns: 1fr; gap: 20px; }
+      .entry { padding: 6px 0; }
+      .reports a { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
+      .reports + .more { margin-left: 0; }
+      footer { margin-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">本文へスキップ</a>
+  <div class="page">
+
+    <!-- 左欄：誰のサイトか／どこを押せるか -->
+    <aside class="side" aria-label="プロフィールとサイト内の操作">
+      <div class="who">
+        <img src="https://prd.resource-api.lit.link/images/creators/a30c8ff7-2114-4543-9cfe-771beb72dfbe/icons/f700f416-bb4a-4d6c-b9fc-22ae1c6201c9.jpg" alt="丸山隆一の写真">
+        <h1>丸山隆一<span class="roman">Ryuichi Maruyama</span></h1>
+        <p class="role">個人事業主<span class="tagline">"metascience communicator"</span></p>
+      </div>
+
+      <ul class="sns" aria-label="SNS・プロフィール">
+        <li><a href="https://twitter.com/rmaruy" target="_blank" rel="noopener">X (Twitter)<span class="d">@rmaruy</span><span class="sr-only">（新しいタブ）</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ryuichimaruyama1987/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">（新しいタブ）</span></a></li>
+        <li><a href="https://researchmap.jp/rmaruy" target="_blank" rel="noopener">Researchmap<span class="d">修士研究に基づく論文、雑誌寄稿など</span><span class="sr-only">（新しいタブ）</span></a></li>
+      </ul>
+
+      <div class="tools">
+        <form class="search" action="/search/" method="get" role="search">
+          <label class="sr-only" for="q">サイト内検索</label>
+          <input id="q" name="q" type="search" placeholder="blog・note・X を横断検索" autocomplete="off">
+          <button type="submit">検索</button>
+        </form>
+        <div class="util">
+          <a href="/en/" hreflang="en" lang="en">English</a>
+          <a href="/contact/">連絡する</a>
+        </div>
+      </div>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#writing">執筆</a></li>
+        <li><a href="#activities">活動</a></li>
+        <li><a href="#past">これまで</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右欄：読めるもの -->
+    <main id="content">
+
+      <section id="writing" aria-labelledby="h-writing">
+        <h2 class="kicker" id="h-writing">執筆</h2>
+
+        <div class="blog">
+          <div class="blog-head">
+            <a href="/blog/">
+              <span class="name">重ね描き日記</span>
+            </a>
+            <p class="desc">ブログ　読書メモ、探究メモなど。2015年〜</p>
+          </div>
+          <!-- 本番では {% for post in site.posts limit:3 %} で自動生成 -->
+          <ul class="recent" aria-label="最近の記事">
+            <li><a href="/blog/2026/11/17/post.html"><time datetime="2026-11-17">2026.11.17</time><span class="t">レポート「Seize the Meta-Moment」紹介：18か国のメタサイエンスの今を見渡す</span></a></li>
+            <li><a href="/blog/2026/11/12/post.html"><time datetime="2026-11-12">2026.11.12</time><span class="t">【AIと生きる時代の〈理解〉考】第5回：なぜ科学に理解が必要なのか</span></a></li>
+            <li><a href="/blog/2026/09/29/post.html"><time datetime="2026-09-29">2026.09.29</time><span class="t">【AIと生きる時代の〈理解〉考】第4回：理解考からみたAIスロップ問題</span></a></li>
+          </ul>
+          <a class="more" href="/blog/">すべての記事 →</a>
+        </div>
+
+        <div class="book">
+          <p class="k">共著書</p>
+          <div>
+            <a href="https://rmaruy3.github.io/ai-philosophy/" target="_blank" rel="noopener">
+              <span class="t ext">『現代社会を生きるための AI×哲学』</span>
+              <span class="sr-only">（新しいタブ）</span>
+            </a>
+            <p class="by">谷口忠大・鈴木貴之・丸山隆一／2026年2月</p>
+          </div>
+        </div>
+
+        <div class="elsewhere">
+          <p class="k">ほかの場で</p>
+          <div class="pair">
+            <a class="entry" href="/note/">
+              <span class="t">note: 日々の思いつき</span>
+              <span class="d">noteに投稿した記事のアーカイブとその続き</span>
+            </a>
+            <a class="entry" href="https://medium.com/@rmaruy3" target="_blank" rel="noopener">
+              <span class="t ext">Medium</span>
+              <span class="d">English posts</span>
+              <span class="sr-only">（新しいタブ）</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="activities" aria-labelledby="h-activities">
+        <h2 class="kicker" id="h-activities">活動</h2>
+
+        <h3 class="sub">プロジェクト</h3>
+        <div class="projects">
+          <a class="entry" href="https://note.com/symbol_emerg" target="_blank" rel="noopener">
+            <span class="t ext">記号創発スタディノート</span>
+            <span class="d">記号創発システム論のアウトリーチ活動</span>
+            <span class="sr-only">（新しいタブ）</span>
+          </a>
+          <a class="entry" href="https://x.com/academist_cf/status/1960839750442737835" target="_blank" rel="noopener">
+            <span class="t ext">Open Academia Vision Book</span>
+            <span class="d">アカデミスト全9回レクチャーシリーズの冊子</span>
+            <span class="sr-only">（新しいタブ）</span>
+          </a>
+        </div>
+
+        <h3 class="sub">報告・発表</h3>
+        <ul class="reports">
+          <li><a href="/blog/2025/07/19/post.html"><time datetime="2025-07">2025.07</time><span><span class="t">Metascience 2025（@ロンドン）簡易報告</span><span class="d">メタサイエンス運動/連合の現在地</span></span></a></li>
+          <li><a href="https://speakerdeck.com/rmaruy/gai-yao-ban-kao-cha-noto-agirisuku-noyi-lun-nidouxiang-kihe-ebaiinoka-ver-dot-1" target="_blank" rel="noopener"><time datetime="2024-09-29">2024.09</time><span><span class="t ext">考察ノート：「AGIリスク」の議論にどう向き合えばいいのか</span><span class="d">2024.9.29 個人レポート</span></span><span class="sr-only">（新しいタブ）</span></a></li>
+          <li><a href="https://researchmap.jp/multidatabases/multidatabase_contents/detail/643705/fab4968dcc2118d7e5650b2326d71e22?frame_id=1218030" target="_blank" rel="noopener"><time datetime="2024">2024</time><span><span class="t ext">脳を理解するとはどういうことなのだろうか</span><span class="d">ASCONE 2024での話題提供資料</span></span><span class="sr-only">（新しいタブ）</span></a></li>
+        </ul>
+        <a class="more ext" href="https://speakerdeck.com/rmaruy" target="_blank" rel="noopener">発表スライド一覧（SpeakerDeck）<span class="sr-only">（新しいタブ）</span></a>
+      </section>
+
+      <section id="past" aria-labelledby="h-past">
+        <h2 class="kicker" id="h-past">これまで</h2>
+        <div class="past">
+          <div>
+            <h3 class="sub">経歴</h3>
+            <ul>
+              <li><a class="entry" href="/blog/2024/03/29/post.html"><span class="t">前職：JST-CRDS</span><span class="d">退職時の感想文</span></a></li>
+              <li><a class="entry" href="/blog/2020/11/30/post.html"><span class="t">前々職：森北出版</span><span class="d">退職時の感想文</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">アーカイブ</h3>
+            <ul>
+              <li><a class="entry" href="/tweets/"><span class="t">Twitter / X アーカイブ</span><span class="d">2011〜のツイート一覧（RT除く）</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© Ryuichi Maruyama</span>
+      <nav aria-label="フッター">
+        <a href="/search/">検索</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

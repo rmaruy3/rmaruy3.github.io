@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryuichi Maruyama</title>
+<!-- 試作プレビュー用：リンクを公開中のサイトへ解決させる。本番では削除 -->
+<base href="https://rmaruy3.github.io/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="alternate" hreflang="ja" href="https://rmaruy3.github.io/">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  background: #fff; color: #1a1a1a; line-height: 1.7; padding: 72px 20px 48px;
+  font-feature-settings: "palt" 1;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #cc2b2b; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container { max-width: 640px; margin: 0 auto; }
+
+/* 扉：控えめに。左寄せで、写真は小さく名前の横へ */
+.title-page { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
+.title-page .ph { grid-row: span 2; }
+.title-page img, .title-page .ph { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+.title-page h1 { font-size: 18px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.4; }
+.title-page .roman { font-size: 12px; font-weight: 400; color: #999; letter-spacing: 0.04em; margin-left: 10px; }
+.title-page .role { font-size: 12.5px; color: #666; }
+.title-page .tagline { color: #555; letter-spacing: 0.04em; margin-left: 10px; }
+.title-page .tagline .q { color: #cc2b2b; }
+.title-page .sns, .title-page .tools { grid-column: 1 / -1; }
+.sns { display: flex; justify-content: flex-start; flex-wrap: wrap; column-gap: 22px; margin-top: 14px; font-size: 13px; color: #444; }
+.sns a { display: inline-flex; align-items: center; min-height: 40px; }
+.sns a:hover { color: #cc2b2b; }
+.sns .h { color: #aaa; margin-left: 4px; }
+.tools { display: flex; align-items: center; gap: 18px; max-width: 400px; margin: 2px 0 0; font-size: 12px; color: #666; }
+.search { flex: 1; display: flex; border-bottom: 1px solid #d6d6d6; }
+.search:focus-within { border-bottom-color: #cc2b2b; }
+.search input { flex: 1; min-width: 0; font: inherit; font-size: 13px; border: 0; background: transparent; padding: 8px 2px; color: #1a1a1a; }
+.search input:focus { outline: none; }
+.search input::placeholder { color: #c8c8c8; font-size: 12px; letter-spacing: 0.04em; }
+.search button { font: inherit; font-size: 12px; border: 0; background: transparent; color: #666; padding: 0 2px 0 10px; cursor: pointer; min-height: 40px; }
+.search button:hover, .tools > a:hover { color: #cc2b2b; }
+.tools > a { min-height: 40px; display: inline-flex; align-items: center; }
+
+/* 目次 */
+.toc-label { text-align: center; font-size: 12px; color: #999; letter-spacing: 0.6em; padding-left: 0.6em; margin: 72px 0 36px; }
+.chapter { margin-bottom: 52px; }
+.chapter > h2 { display: flex; align-items: baseline; gap: 16px; font-size: 16px; font-weight: 500; letter-spacing: 0.1em; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid #1a1a1a; }
+.chapter > h2 .no { font-family: Georgia, serif; font-size: 13px; color: #999; font-weight: 400; letter-spacing: 0; }
+.chapter > h2 .en { margin-left: auto; font-size: 11px; color: #aaa; font-weight: 400; letter-spacing: 0.06em; }
+.part { font-size: 12px; color: #999; margin: 18px 0 0; letter-spacing: 0.08em; }
+ul { list-style: none; }
+
+/* 一項目＝ 題 …… 右肩（種類・日付） / 下に説明 */
+.item { display: block; padding: 11px 0; }
+.line { display: flex; align-items: baseline; }
+.line .t { font-size: 15px; }
+.line .dots { flex: 1; min-width: 20px; margin: 0 10px; border-bottom: 1px dotted #c4c4c4; transform: translateY(-4px); }
+.line .r { flex: none; font-size: 12px; color: #888; font-variant-numeric: tabular-nums; }
+.item .d { display: block; font-size: 12px; color: #999; margin-top: 1px; }
+.item:hover .t { color: #cc2b2b; }
+.ext::after { content: "↗"; font-size: 0.75em; color: #bbb; margin-left: 0.25em; }
+
+/* 重ね描き日記：章の筆頭。題を大きく、最近の記事を「節」として字下げ */
+.lead { padding: 16px 0 6px; }
+.lead .line .t { font-size: 22px; letter-spacing: 0.08em; }
+.lead .d { font-size: 13px; color: #777; margin-top: 2px; }
+.sections { padding: 4px 0 6px 2em; }
+.sections .item { padding: 6px 0; }
+.sections .line .t { font-size: 13px; color: #444; }
+.sections .more .t { color: #888; }
+
+footer { text-align: center; margin-top: 72px; font-size: 12px; color: #999; }
+footer a:hover { color: #cc2b2b; }
+
+@media (max-width: 600px) {
+  body { padding: 48px 18px 36px; }
+  .sns a, .tools > a, .search button { min-height: 44px; }
+  .search input { font-size: 16px; }
+  .toc-label { margin: 56px 0 28px; }
+  .item { padding: 12px 0; }
+  .lead .line .t { font-size: 20px; }
+  .sections { padding-left: 1em; }
+  .sections .item { padding: 9px 0; }
+  footer a { display: inline-block; padding: 12px 4px; }
+}
+/* 英語版：欧文に合わせて字間を詰める */
+.toc-label { letter-spacing: 0.25em; padding-left: 0.25em; }
+.chapter > h2 { letter-spacing: 0.03em; }
+.lead .line .t { letter-spacing: 0.01em; }
+.title-page h1 { letter-spacing: 0.02em; }
+.title-page .tagline { letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="title-page">
+    <img class="ph" src="https://prd.resource-api.lit.link/images/creators/a30c8ff7-2114-4543-9cfe-771beb72dfbe/icons/f700f416-bb4a-4d6c-b9fc-22ae1c6201c9.jpg" alt="Ryuichi Maruyama">
+    <h1>Ryuichi Maruyama<span class="roman" lang="ja">丸山隆一</span></h1>
+    <p class="role">Independent<span class="tagline"><span class="q">“</span>metascience communicator<span class="q">”</span></span></p>
+    <nav class="sns" aria-label="Profiles">
+      <a href="https://twitter.com/rmaruy" target="_blank" rel="noopener">X<span class="h">@rmaruy</span></a>
+      <a href="https://www.linkedin.com/in/ryuichimaruyama1987/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://researchmap.jp/rmaruy" target="_blank" rel="noopener" title="papers &amp; academic background">Researchmap</a>
+    </nav>
+    <div class="tools">
+      <a href="/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <p class="toc-label" aria-hidden="true">Contents</p>
+
+    <section class="chapter" aria-labelledby="c1">
+      <h2 id="c1"><span class="no">I</span>Writing</h2>
+      <a class="item lead" href="https://medium.com/@rmaruy3" target="_blank" rel="noopener">
+        <span class="line"><span class="t ext">English posts</span><span class="dots"></span><span class="r">Medium</span></span>
+        <span class="d">Essays on AI, understanding, and metascience — English versions of my Japanese writing, plus original pieces.</span>
+      </a>
+      <ul>
+        <li><a class="item" href="/blog/"><span class="line"><span class="t" lang="ja">重ね描き日記</span><span class="dots"></span><span class="r">Blog · since 2015</span></span><span class="d">my main blog, in Japanese</span></a></li>
+      </ul>
+    </section>
+
+    <section class="chapter" aria-labelledby="c2">
+      <h2 id="c2"><span class="no">II</span>Selected Work</h2>
+      <ul>
+        <li><a class="item" href="https://www.kodansha.co.jp/book/products/0000423344#specs" target="_blank" rel="noopener"><span class="line"><span class="t ext">Co-authored book on AI × philosophy</span><span class="dots"></span><span class="r">Book · 2026</span></span><span class="d">with Tadahiro Taniguchi &amp; Takayuki Suzuki, 2026 (Japanese)</span></a></li>
+        <li><a class="item" href="https://speakerdeck.com/rmaruy" target="_blank" rel="noopener"><span class="line"><span class="t ext">SpeakerDeck</span><span class="dots"></span><span class="r">Slides</span></span><span class="d">talk slides</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© Ryuichi Maruyama &nbsp;·&nbsp; <a href="/" hreflang="ja">日本語ページ</a> &nbsp;·&nbsp; <a href="/contact/">Contact</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# 丸山隆一（Ryuichi Maruyama）
+
+> 個人事業主の metascience communicator・丸山隆一の個人サイト。ブログ「重ね描き日記」（2015年〜、読書メモ・探究メモ）、note記事のアーカイブ、発表資料、Twitter/Xアーカイブを掲載。主な関心はメタサイエンス、AIと科学、〈理解〉、記号創発システム論。本文は主に日本語。
+
+## 執筆
+
+- [重ね描き日記](https://rmaruy3.github.io/blog/): メインのブログ。読書メモ、探究メモなど。2015年〜
+- [連載「AIと生きる時代の〈理解〉考」第0回](https://rmaruy3.github.io/blog/2026/02/01/post.html): 連載の起点。各回は記事一覧の「連載」から辿れる
+- [note: 日々の思いつき](https://rmaruy3.github.io/note/): noteに投稿した記事のアーカイブとその続き
+- [共著書『現代社会を生きるための AI×哲学』](https://rmaruy3.github.io/ai-philosophy/): 谷口忠大・鈴木貴之・丸山隆一、2026年2月
+- [Medium](https://medium.com/@rmaruy3): English posts
+
+## 活動
+
+- [記号創発スタディノート](https://note.com/symbol_emerg): 記号創発システム論のアウトリーチ活動
+- [Metascience 2025（@ロンドン）簡易報告](https://rmaruy3.github.io/blog/2025/07/19/post.html): メタサイエンス運動/連合の現在地
+- [SpeakerDeck](https://speakerdeck.com/rmaruy): 発表スライド
+
+## プロフィール
+
+- [English page](https://rmaruy3.github.io/en/)
+- [Researchmap](https://researchmap.jp/rmaruy): 修士研究に基づく論文、雑誌寄稿など
+- [X (Twitter) @rmaruy](https://twitter.com/rmaruy)
+- [LinkedIn](https://www.linkedin.com/in/ryuichimaruyama1987/)
+
+## Optional
+
+- [Twitter / X アーカイブ](https://rmaruy3.github.io/tweets/): 2011〜のツイート一覧（RT除く）
+- [サイト内全文データ（JSON）](https://rmaruy3.github.io/search.json): blog・noteの本文抜粋
