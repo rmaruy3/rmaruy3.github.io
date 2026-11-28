@@ -4,6 +4,7 @@ title: "Tim Scarfeさんの仕事ぶりに触れて"
 date: 2026-11-28 20:57:00 +0900
 tags: []
 source_url: ""
+image: /assets/images/ogp/note/2026-11-28-tim-scarfe.png
 ---
 
 先日、3日間ほど、[Machine Learning Street Talk（MLST）](https://www.youtube.com/@MachineLearningStreetTalk) の [Tim Scarfe](https://www.mlst.ai/) さんと行動をともにする機会があった。洗練された撮影機材の数々、AI agentを徹底的に活用した動画編集のworkflow、そして知的に刺激的な対話を引き出すインタビューの技術。彼の仕事ぶりは素晴らしく、僭越ながらいろいろな意味で自分のロールモデルにすべきものだと強く感じた。
